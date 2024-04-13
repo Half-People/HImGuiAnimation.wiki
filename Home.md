@@ -1,5 +1,6 @@
-Welcome to the HImGuiAnimation wiki!
-##BaceFunction
+### Welcome to the HImGuiAnimation wiki!
+
+## BaceFunction
 Only two main functions need to be used in this library
 `HAnimationSystem::Play` `HAnimationSystem::updata`
 
