@@ -16,4 +16,14 @@ This function has communicated with the bottom layer and will automatically disp
 HAnimationSystem::Play(PlayerCallBack::AnimationPlayerCallBack callback, size_t MaxFrame, HValue value = nullptr, HAnimationSystem::AnimationSequence** out = 0, float speed = 5, int FPS = 60, bool IsLoop = false)
 ```
 
-###
+### 2.`HAnimationSystem::updata`
+```cpp 
+//Animation Manager Update (used in main loop)
+//delta_time (Please use ImGui to obtain  ImGui::GetIO().DeltaTime)
+void updata(float delta_time);
+```
+```cpp
+- Animation Manager Update (used in main loop)(Manager FPS limit, Animation sequences will be disabled FPS limit)
+- Recommended Use : void updata(float delta_time);
+void updata(float delta_time, int MaxFPS);
+```
