@@ -1,5 +1,7 @@
 ### Welcome to the HImGuiAnimation wiki!
 
+Overall, all you need to focus on writing is the CallBack function :)
+
 ## BaceFunction
 Only two main functions need to be used in this library
 `HAnimationSystem::Play` `HAnimationSystem::updata`
@@ -60,7 +62,7 @@ HAnimationSystem::Play([](int32_t Frame, HAnimationSystem::HValue value)
 ```
 
 ## 4.`HAnimationSystem::AnimationSequence`
-#### `HAnimationSystem::AnimationSequence::information //Structure used to save underlying variables`
+- #### `HAnimationSystem::AnimationSequence::information //Structure used to save underlying variables`
 You can use the function `HAnimationSystem::AnimationSequence::getinfo()` to read and write
 - #### `HAnimationSystem::AnimationSequence::Stop` Exit animation playback
 - #### `HAnimationSystem::AnimationSequence::Pause` pause animation
