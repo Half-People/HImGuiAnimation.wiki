@@ -60,14 +60,14 @@ HAnimationSystem::Play([](int32_t Frame, HAnimationSystem::HValue value)
 ```
 
 ## 4.`HAnimationSystem::AnimationSequence`
-### `HAnimationSystem::AnimationSequence::information //Structure used to save underlying variables`
+#### `HAnimationSystem::AnimationSequence::information //Structure used to save underlying variables`
 You can use the function `HAnimationSystem::AnimationSequence::getinfo()` to read and write
-### `HAnimationSystem::AnimationSequence::Stop` Exit animation playback
-### `HAnimationSystem::AnimationSequence::Pause` pause animation
-### `HAnimationSystem::AnimationSequence::Play` Resume paused animation
-### `HAnimationSystem::AnimationSequence::IsPlaying` Whether animation is playing
-### `HAnimationSystem::AnimationSequence::getinfo` Get underlying information (All information can be dynamically adjusted  Speed,IsLoop ...) (!Please do not use this adjustment MaxFPS,data,MaxFrame,pos,callback!)
-### `HAnimationSystem::AnimationSequence::updata_MaxFPS` Please use this to dynamic adjust MaxFPS
+- #### `HAnimationSystem::AnimationSequence::Stop` Exit animation playback
+- #### `HAnimationSystem::AnimationSequence::Pause` pause animation
+- #### `HAnimationSystem::AnimationSequence::Play` Resume paused animation
+- #### `HAnimationSystem::AnimationSequence::IsPlaying` Whether animation is playing
+- #### `HAnimationSystem::AnimationSequence::getinfo` Get underlying information (All information can be dynamically adjusted  Speed,IsLoop ...) (!Please do not use this adjustment MaxFPS,data,MaxFrame,pos,callback!)
+- #### `HAnimationSystem::AnimationSequence::updata_MaxFPS` Please use this to dynamic adjust MaxFPS
 
 ### 5.`HAnimationSystem::HValue_Get` Convert HValue variables
 Essentially the code is just 
