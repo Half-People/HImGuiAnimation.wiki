@@ -58,3 +58,22 @@ HAnimationSystem::Play([](int32_t Frame, HAnimationSystem::HValue value)
 	HAnimationSystem::HValue_Get<float>(value) = HAnimationSystem::PlayerCallBack::LinearInterpolation(values[info.PreviousKey], values[info.LastOneKey], info.alpha);//There are many plug-in tools in `HAnimationSystem::PlayerCallBack`. Of course, you can write your own
 }, ...);
 ```
+
+## 4.`HAnimationSystem::AnimationSequence`
+### `HAnimationSystem::AnimationSequence::information //Structure used to save underlying variables`
+You can use the function `HAnimationSystem::AnimationSequence::getinfo()` to read and write
+### `HAnimationSystem::AnimationSequence::Stop` Exit animation playback
+### `HAnimationSystem::AnimationSequence::Pause` pause animation
+### `HAnimationSystem::AnimationSequence::Play` Resume paused animation
+### `HAnimationSystem::AnimationSequence::IsPlaying` Whether animation is playing
+### `HAnimationSystem::AnimationSequence::getinfo` Get underlying information (All information can be dynamically adjusted  Speed,IsLoop ...) (!Please do not use this adjustment MaxFPS,data,MaxFrame,pos,callback!)
+### `HAnimationSystem::AnimationSequence::updata_MaxFPS` Please use this to dynamic adjust MaxFPS
+
+### 5.`HAnimationSystem::HValue_Get` Convert HValue variables
+Essentially the code is just 
+```cpp
+T& HValue_Get(HValue value)
+{
+    return *static_cast<T*>(value);
+}
+```
