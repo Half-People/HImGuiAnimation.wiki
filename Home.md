@@ -42,5 +42,19 @@ void Sequencer(int32_t Frame, HAnimationSystem::HValue value)
 }
 
 ... 
-HAnimationSystem::Play(Sequencer, ...);
+static float value;
+static HAnimationSystem::AnimationSequence* Sequence; //Introduction to waiting array
+HAnimationSystem::Play(Sequencer, ...,&value,&Sequence);
+```
+```cpp
+//example : lambda
+
+HAnimationSystem::Play([](int32_t Frame, HAnimationSystem::HValue value)
+{
+	const std::vector<int> keys = { 0 , 30 , 64 };
+	const std::vector<float> values = { 80,200,80 };
+
+	HAnimationSystem::PlayerCallBack::HInterpolationInfo info = HAnimationSystem::PlayerCallBack::GetInterpolationInfoFromKeys(keys, Frame);
+	HAnimationSystem::HValue_Get<float>(value) = HAnimationSystem::PlayerCallBack::LinearInterpolation(values[info.PreviousKey], values[info.LastOneKey], info.alpha);//There are many plug-in tools in `HAnimationSystem::PlayerCallBack`. Of course, you can write your own
+}, ...);
 ```
