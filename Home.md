@@ -23,7 +23,23 @@ HAnimationSystem::Play(PlayerCallBack::AnimationPlayerCallBack callback, size_t 
 void updata(float delta_time);
 ```
 ```cpp
-- Animation Manager Update (used in main loop)(Manager FPS limit, Animation sequences will be disabled FPS limit)
-- Recommended Use : void updata(float delta_time);
+//- Animation Manager Update (used in main loop)(Manager FPS limit, Animation sequences will be disabled FPS limit)
+//- Recommended Use : void updata(float delta_time);
 void updata(float delta_time, int MaxFPS);
+```
+### 3.`HAnimationSystem::PlayerCallBack::AnimationPlayerCallBack`
+This one is the function callback for `HAnimationSystem::Play`
+```cpp
+//example : function callback
+void Sequencer(int32_t Frame, HAnimationSystem::HValue value)
+{
+	const std::vector<int> keys = { 0 , 30 , 64 };
+	const std::vector<float> values = { 80,200,80 };
+
+	HAnimationSystem::PlayerCallBack::HInterpolationInfo info = HAnimationSystem::PlayerCallBack::GetInterpolationInfoFromKeys(keys, Frame);
+	HAnimationSystem::HValue_Get<float>(value) = HAnimationSystem::PlayerCallBack::LinearInterpolation(values[info.PreviousKey], values[info.LastOneKey], info.alpha);//There are many plug-in tools in `HAnimationSystem::PlayerCallBack`. Of course, you can write your own
+}
+
+... 
+HAnimationSystem::Play(Sequencer, ...);
 ```
