@@ -3,6 +3,8 @@
 Overall, all you need to focus on writing is the CallBack function :)
 
 - ### [Interpolation function sharing](https://github.com/Half-People/HImGuiAnimation/discussions/2)
+- ### [简体中文](http://t.csdnimg.cn/fZz02)
+- ### 繁體中文 ...(繁體就唔使喇 反正都睇得明啦 (我諗應該唔係懶))
 
 ## BaceFunction
 Only two main functions need to be used in this library
