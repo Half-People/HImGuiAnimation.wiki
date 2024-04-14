@@ -2,6 +2,8 @@
 
 Overall, all you need to focus on writing is the CallBack function :)
 
+- ### [Interpolation function sharing](https://github.com/Half-People/HImGuiAnimation/discussions/2)
+
 ## BaceFunction
 Only two main functions need to be used in this library
 `HAnimationSystem::Play` `HAnimationSystem::updata`
